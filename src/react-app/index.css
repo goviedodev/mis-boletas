@@ -1,68 +1,50 @@
 :root {
-	font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-	line-height: 1.5;
-	font-weight: 400;
-
 	color-scheme: light dark;
-	color: rgba(255, 255, 255, 0.87);
-	background-color: #242424;
-
-	font-synthesis: none;
-	text-rendering: optimizeLegibility;
-	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
+	font-family: system-ui, sans-serif;
+	--acento: #0b6b57;
+	--borde: color-mix(in srgb, currentColor 22%, transparent);
+	--tenue: color-mix(in srgb, currentColor 65%, transparent);
 }
-
-a {
-	font-weight: 500;
-	color: #646cff;
-	text-decoration: inherit;
-}
-a:hover {
-	color: #535bf2;
-}
-
-body {
-	margin: 0;
-	display: flex;
-	place-items: center;
-	min-width: 320px;
-	min-height: 100vh;
-}
-
-h1 {
-	font-size: 3.2em;
-	line-height: 1.1;
-}
-
-button {
-	border-radius: 8px;
-	border: 1px solid transparent;
-	padding: 0.6em 1.2em;
-	font-size: 1em;
-	font-weight: 500;
-	font-family: inherit;
-	background-color: #1a1a1a;
-	cursor: pointer;
-	transition: border-color 0.25s;
-}
-button:hover {
-	border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-	outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-	:root {
-		color: #213547;
-		background-color: #ffffff;
-	}
-	a:hover {
-		color: #747bff;
-	}
-	button {
-		background-color: #f9f9f9;
-	}
-}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 30rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
+h1 { font-size: 1.4rem; margin: 0; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: 1rem; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+input, select { width: 100%; min-width: 0; padding: .7rem; border: 1px solid var(--borde); border-radius: .5rem; background: Canvas; }
+.boton { display: block; width: 100%; padding: .85rem; border: 1px solid var(--acento); border-radius: .5rem; background: var(--acento); color: #fff; text-align: center; font-weight: 600; cursor: pointer; }
+.boton.suave { background: transparent; color: inherit; }
+.boton:disabled { opacity: .5; }
+.enlace { border: 0; background: none; padding: .5rem 0; text-decoration: underline; }
+.peligro { color: #d0342c; }
+.aviso { min-height: 1.3rem; margin: .6rem 0; }
+.fotos, .filtros { display: flex; gap: .5rem; }
+.filtros { margin-top: 1rem; }
+.fotos > *, .filtros > * { flex: 1; }
+.fotos input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.fotos label:focus-within { outline: 2px solid; }
+.vista { display: block; max-width: 100%; max-height: 45vh; margin: .75rem auto 0; border-radius: .5rem; }
+form { display: flex; flex-direction: column; gap: .8rem; }
+form > label { display: flex; flex-direction: column; gap: .3rem; }
+.tipos { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+.tipos label { padding: .6rem 0; border: 1px solid var(--borde); border-radius: .5rem; text-align: center; cursor: pointer; }
+.tipos label.activo { background: var(--acento); border-color: var(--acento); color: #fff; }
+.tipos label:focus-within { outline: 2px solid; }
+.tipos input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.total { display: flex; justify-content: space-between; align-items: baseline; }
+.total strong { font-size: 1.5rem; }
+ul { list-style: none; margin: 0; padding: 0; }
+li button { display: flex; width: 100%; gap: .75rem; justify-content: space-between; align-items: center; padding: .75rem 0; border: 0; border-top: 1px solid var(--borde); background: none; text-align: left; }
+li span { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+small, footer { color: var(--tenue); }
+footer { margin-top: 1.5rem; font-size: .85rem; text-align: center; }
+.pin { display: flex; flex-direction: column; align-items: center; padding-top: 3rem; }
+.puntos { display: flex; gap: 1rem; margin-top: 2rem; }
+.puntos i { width: 1rem; height: 1rem; border-radius: 50%; border: 2px solid var(--acento); }
+.puntos i.lleno { background: var(--acento); }
+.pin .aviso { text-align: center; }
+.teclado { display: grid; grid-template-columns: repeat(3, 4.8rem); gap: 1rem; }
+.tecla { height: 4.8rem; border-radius: 50%; border: 1px solid var(--borde); background: none; font-size: 1.7rem; line-height: 1; touch-action: manipulation; }
+.tecla small { display: block; font-size: .6rem; letter-spacing: .1em; }
+.tecla.plana { border: 0; }
